@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Husk Flaget – Support & Vejledning</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #C60C30;
+      --red-light: #e8103a;
+      --red-pale: #fdf0f2;
+      --white: #FAF8F4;
+      --cream: #F2EDE4;
+      --charcoal: #1A1612;
+      --mid: #4A3F35;
+      --muted: #8A7D72;
+      --border: #DDD5C8;
+      --flag-white: #FFFFFF;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--white);
+      color: var(--charcoal);
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-weight: 300;
+      line-height: 1.75;
+      font-size: 17px;
+    }
+
+    /* HEADER */
+    header {
+      background: var(--red);
+      color: white;
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header-cross {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .header-cross::before {
+      content: '';
+      position: absolute;
+      left: 0; right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 28%;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .header-cross::after {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0;
+      left: 30%;
+      width: 10%;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .header-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 52px 40px 48px;
+    }
+
+    .flag-icon {
+      display: inline-flex;
+      width: 48px;
+      height: 34px;
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+      flex-shrink: 0;
+    }
+
+    .flag-svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .header-sub {
+      font-size: 1rem;
+      opacity: 0.82;
+      font-weight: 300;
+      font-style: italic;
+    }
+
+    /* TOC NAV */
+    nav.toc {
+      background: var(--charcoal);
+      color: white;
+      padding: 0;
+    }
+
+    nav.toc ul {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 40px;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+    }
+
+    nav.toc ul li a {
+      display: block;
+      padding: 14px 16px 13px;
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-family: 'Source Serif 4', serif;
+      font-weight: 600;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+
+    nav.toc ul li a:hover {
+      color: white;
+    }
+
+    nav.toc ul li a span {
+      margin-right: 6px;
+    }
+
+    /* MAIN */
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 40px 80px;
+    }
+
+    /* SECTIONS */
+    section {
+      padding-top: 60px;
+      border-top: 1px solid var(--border);
+      margin-top: 60px;
+    }
+
+    section:first-of-type {
+      margin-top: 40px;
+      border-top: none;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--red);
+      font-weight: 600;
+      margin-bottom: 10px;
+      font-family: 'Source Serif 4', serif;
+    }
+
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 20px;
+      height: 1.5px;
+      background: var(--red);
+    }
+
+    h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      font-weight: 700;
+      color: var(--charcoal);
+      letter-spacing: -0.02em;
+      margin-bottom: 28px;
+      line-height: 1.2;
+    }
+
+    h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-top: 36px;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+
+    h3:first-child {
+      margin-top: 0;
+    }
+
+    p {
+      margin-bottom: 16px;
+      color: var(--mid);
+    }
+
+    strong {
+      color: var(--charcoal);
+      font-weight: 600;
+    }
+
+    /* STEPS */
+    ol.steps {
+      list-style: none;
+      counter-reset: steps;
+      margin: 20px 0 24px;
+    }
+
+    ol.steps li {
+      counter-increment: steps;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      margin-bottom: 12px;
+      color: var(--mid);
+    }
+
+    ol.steps li::before {
+      content: counter(steps);
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      background: var(--red);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      font-family: 'Playfair Display', serif;
+      margin-top: 2px;
+    }
+
+    /* BULLET LIST */
+    ul.plain {
+      list-style: none;
+      margin: 16px 0 20px;
+    }
+
+    ul.plain li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 10px;
+      color: var(--mid);
+    }
+
+    ul.plain li::before {
+      content: '–';
+      color: var(--red);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* CALLOUT */
+    .callout {
+      background: var(--red-pale);
+      border-left: 3px solid var(--red);
+      padding: 16px 20px;
+      margin: 20px 0;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .callout p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--mid);
+    }
+
+    .callout p strong {
+      color: var(--red);
+    }
+
+    /* TIP */
+    .tip {
+      background: var(--cream);
+      border-left: 3px solid var(--muted);
+      padding: 14px 20px;
+      margin: 20px 0;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .tip p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .tip p strong {
+      color: var(--mid);
+      font-style: normal;
+    }
+
+    /* FAQ ACCORDION */
+    details {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 8px;
+      overflow: hidden;
+      transition: box-shadow 0.2s;
+    }
+
+    details:hover {
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    }
+
+    details[open] {
+      box-shadow: 0 2px 16px rgba(0,0,0,0.1);
+    }
+
+    summary {
+      padding: 18px 20px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--charcoal);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Playfair Display', serif;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary::after {
+      content: '+';
+      font-size: 1.3rem;
+      color: var(--red);
+      flex-shrink: 0;
+      font-weight: 400;
+      transition: transform 0.2s;
+    }
+
+    details[open] summary::after {
+      transform: rotate(45deg);
+    }
+
+    .faq-body {
+      padding: 4px 20px 20px;
+      color: var(--mid);
+      font-size: 0.93rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .faq-body p { margin-bottom: 10px; }
+    .faq-body p:last-child { margin-bottom: 0; }
+
+    /* CATEGORIES GRID */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .cat-card {
+      background: var(--cream);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .cat-card .cat-emoji {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+
+    .cat-card .cat-name {
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--charcoal);
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* SETTINGS TABLE */
+    .settings-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin: 20px 0;
+    }
+
+    .setting-box {
+      background: var(--cream);
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .setting-box .setting-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .setting-box .setting-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-bottom: 6px;
+    }
+
+    .setting-box p {
+      font-size: 0.85rem;
+      margin: 0;
+    }
+
+    /* RULES */
+    .rule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 14px;
+      margin: 20px 0;
+    }
+
+    .rule-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .rule-card .rule-time {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--red);
+      margin-bottom: 6px;
+    }
+
+    .rule-card p {
+      font-size: 0.82rem;
+      margin: 0;
+    }
+
+    /* NOTIFICATION CARDS */
+    .notif-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 20px 0;
+    }
+
+    .notif-card {
+      background: var(--charcoal);
+      color: white;
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .notif-card .notif-icon { font-size: 1.5rem; margin-bottom: 10px; }
+
+    .notif-card .notif-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .notif-card .notif-text {
+      font-size: 0.8rem;
+      opacity: 0.65;
+      line-height: 1.5;
+    }
+
+    .notif-card .notif-preview {
+      background: rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 12px;
+      font-size: 0.82rem;
+      font-style: italic;
+    }
+
+    /* TIPS */
+    .tips-list {
+      list-style: none;
+      counter-reset: tips;
+    }
+
+    .tips-list li {
+      counter-increment: tips;
+      display: flex;
+      gap: 16px;
+      margin-bottom: 16px;
+      align-items: flex-start;
+    }
+
+    .tips-list li::before {
+      content: counter(tips, decimal-leading-zero);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--red);
+      flex-shrink: 0;
+      min-width: 30px;
+    }
+
+    .tips-list li span {
+      color: var(--mid);
+      padding-top: 2px;
+    }
+
+    /* CONTACT */
+    .contact-box {
+      background: var(--red);
+      color: white;
+      border-radius: 12px;
+      padding: 36px;
+      text-align: center;
+    }
+
+    .contact-box h3 {
+      color: white;
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+      margin-top: 0;
+    }
+
+    .contact-box p {
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 20px;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .contact-link {
+      background: rgba(255,255,255,0.15);
+      color: white;
+      text-decoration: none;
+      padding: 10px 22px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .contact-link:hover {
+      background: rgba(255,255,255,0.25);
+    }
+
+    /* SYSTEM REQS */
+    .req-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 16px 0;
+    }
+
+    .req-tag {
+      background: var(--charcoal);
+      color: white;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--charcoal);
+      color: rgba(255,255,255,0.45);
+      text-align: center;
+      padding: 30px 40px;
+      font-size: 0.8rem;
+    }
+
+    footer strong {
+      color: rgba(255,255,255,0.7);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      main { padding: 0 20px 60px; }
+      .header-inner { padding: 36px 20px 32px; }
+      nav.toc ul { padding: 0 8px; overflow-x: auto; flex-wrap: nowrap; }
+      .notif-cards { grid-template-columns: 1fr; }
+      .settings-row { grid-template-columns: 1fr; }
+      .rule-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* ANIMATION */
+    section {
+      animation: fadeUp 0.4s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-cross"></div>
+  <div class="header-inner">
+    <div class="flag-icon">
+      <svg class="flag-svg" viewBox="0 0 37 28" xmlns="http://www.w3.org/2000/svg">
+        <rect width="37" height="28" fill="#C60C30"/>
+        <rect y="11" width="37" height="6" fill="white"/>
+        <rect x="11" width="6" height="28" fill="white"/>
+      </svg>
+    </div>
+    <h1>Husk Flaget</h1>
+    <p class="header-sub">Support & Vejledning · Officiel dokumentation</p>
+  </div>
+</header>
+
+<nav class="toc">
+  <ul>
+    <li><a href="#kom-i-gang"><span>📱</span>Kom godt i gang</a></li>
+    <li><a href="#brug"><span>🇩🇰</span>Brug af appen</a></li>
+    <li><a href="#kalender"><span>📅</span>Flagkalenderen</a></li>
+    <li><a href="#indstillinger"><span>⚙️</span>Indstillinger</a></li>
+    <li><a href="#notifikationer"><span>🔔</span>Notifikationer</a></li>
+    <li><a href="#privatliv"><span>🌍</span>Privatliv</a></li>
+    <li><a href="#etikette"><span>🇩🇰</span>Flagetikette</a></li>
+    <li><a href="#faq"><span>❓</span>FAQ</a></li>
+    <li><a href="#fejl"><span>🐛</span>Fejlfinding</a></li>
+    <li><a href="#kontakt"><span>📧</span>Kontakt</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <!-- KOM I GANG -->
+  <section id="kom-i-gang">
+    <div class="section-label">Introduktion</div>
+    <h2>Kom godt i gang</h2>
+
+    <h3>Første gang du åbner appen</h3>
+    <ol class="steps">
+      <li><div><strong>Tillad notifikationer</strong>: Når du åbner appen første gang, bliver du bedt om at tillade notifikationer. Dette er vigtigt for at appen kan minde dig om at tage flaget ned.</div></li>
+      <li><div><strong>Tillad lokalitet</strong>: Appen har brug for din lokation for at beregne præcis solnedgangstid for dit område. Denne information gemmes kun lokalt på din telefon.</div></li>
+    </ol>
+
+    <h3>Hvad ser du på hovedskærmen?</h3>
+    <ul class="plain">
+      <li><strong>Flagbillede</strong>: Viser om flaget er hejst (oppe) eller ned</li>
+      <li><strong>Flagstatus</strong>: Information om hvornår flaget blev hejst og hvornår solen går ned</li>
+      <li><strong>Aktiver/Afbryd knap</strong>: Til at hejse flaget (aktivere notifikation) eller sænke det (afbryde notifikation)</li>
+      <li><strong>Navigation</strong>: Genveje til Flagkalenderen og Indstillinger</li>
+    </ul>
+  </section>
+
+  <!-- BRUG -->
+  <section id="brug">
+    <div class="section-label">Daglig brug</div>
+    <h2>Sådan bruger du appen</h2>
+
+    <h3>Hejse flaget</h3>
+    <ol class="steps">
+      <li>Tryk på den grønne knap <strong>"Aktiver notifikation"</strong></li>
+      <li>Appen finder automatisk din lokation og beregner solnedgangstid</li>
+      <li>Du får nu en påmindelse før solnedgang (standard: 30 minutter før)</li>
+    </ol>
+    <div class="callout">
+      <p><strong>Bemærk:</strong> Knappen er kun aktiv når solen er oppe. Om natten vises "Solen er nede" og knappen er inaktiv.</p>
+    </div>
+
+    <h3>Sænke flaget</h3>
+    <p>Du har to muligheder:</p>
+    <ul class="plain">
+      <li><strong>Manuelt</strong>: Tryk på den røde knap "Afbryd notifikation" før solnedgang</li>
+      <li><strong>Automatisk</strong>: Når notifikationen kommer, bliver flaget automatisk "sænket" i appen</li>
+    </ul>
+
+    <div class="tip">
+      <p><strong>Tip:</strong> Du kan også trykke direkte på flagbilledet for at hejse eller sænke flaget – en hurtig genvej!</p>
+    </div>
+  </section>
+
+  <!-- KALENDER -->
+  <section id="kalender">
+    <div class="section-label">Flagdage</div>
+    <h2>Flagkalenderen</h2>
+
+    <p>Flagkalenderen viser alle officielle danske flagdage.</p>
+
+    <h3>Kategorier af officielle flagdage</h3>
+    <div class="cat-grid">
+      <div class="cat-card"><div class="cat-emoji">🇩🇰</div><div class="cat-name">Nationale mærkedage</div><p>Grundlovsdag, Danmarks befrielse osv.</p></div>
+      <div class="cat-card"><div class="cat-emoji">👑</div><div class="cat-name">Kongehuset</div><p>Royale fødselsdage og begivenheder</p></div>
+      <div class="cat-card"><div class="cat-emoji">✝️</div><div class="cat-name">Kristne Højtider</div><p>Kristne helligdage</p></div>
+    </div>
+
+    <h3>Aktivere påmindelser for flagdage</h3>
+    <ol class="steps">
+      <li>Gå til <strong>Flagkalenderen</strong> fra hovedskærmen</li>
+      <li>Find den flagdag du vil huske</li>
+      <li>Slå <strong>toggle'en til</strong> ved siden af flagdagen</li>
+      <li>Du får nu en påmindelse på den dag (standard: kl. 08:00)</li>
+    </ol>
+    <div class="tip">
+      <p><strong>Tip:</strong> Du kan slå hele kategorier til/fra med toggle'en i kategori-overskriften.</p>
+    </div>
+  </section>
+
+  <!-- INDSTILLINGER -->
+  <section id="indstillinger">
+    <div class="section-label">Tilpasning</div>
+    <h2>Indstillinger</h2>
+
+    <div class="settings-row">
+      <div class="setting-box">
+        <div class="setting-label">Notifikation før solnedgang</div>
+        <div class="setting-value">Standard: 30 min</div>
+        <p>Vælg 10, 20, 30, 40, 50 eller 60 minutter. Ændringer påvirker din næste notifikation straks.</p>
+      </div>
+      <div class="setting-box">
+        <div class="setting-label">Tidspunkt for påmindelse</div>
+        <div class="setting-value">Standard: 08:00</div>
+        <p>Vælg hvornår du vil mindes om flagdage. Gælder for alle aktiverede flagdage.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p><strong>Hvorfor vigtigt?</strong> Ifølge dansk flagetikette skal Dannebrog tages ned senest ved solnedgang. Med god tid er du sikker på at nå det.</p>
+    </div>
+  </section>
+
+  <!-- NOTIFIKATIONER -->
+  <section id="notifikationer">
+    <div class="section-label">Påmindelser</div>
+    <h2>Notifikationer</h2>
+
+    <div class="notif-cards">
+      <div class="notif-card">
+        <div class="notif-icon">🌅</div>
+        <div class="notif-title">Solnedgangs-påmindelse</div>
+        <div class="notif-text">Sendes X minutter før solnedgang. Sænker automatisk flaget i appen.</div>
+        <div class="notif-preview">"Husk at tage flaget ned! 🌅"</div>
+      </div>
+      <div class="notif-card">
+        <div class="notif-icon">🇩🇰</div>
+        <div class="notif-title">Flagdags-påmindelse</div>
+        <div class="notif-text">Sendes på dit valgte tidspunkt for flagdage du har aktiveret.</div>
+        <div class="notif-preview">"Husk flagdag i dag"</div>
+      </div>
+    </div>
+
+    <h3>Hvis notifikationer ikke virker</h3>
+    <ol class="steps">
+      <li><strong>Tjek iPhone-indstillinger:</strong> Gå til Indstillinger → Notifikationer → Husk Flaget og sørg for at "Tillad notifikationer" er slået til.</li>
+      <li><strong>Tjek Fokus-indstillinger:</strong> Hvis du bruger Fokus (Ikke forstyr, Arbejde osv.), kan notifikationer være blokeret. Tilføj Husk Flaget til dine tilladte apps.</li>
+      <li><strong>Geninstaller appen:</strong> Som sidste udvej kan du prøve at slette og geninstallere appen.</li>
+    </ol>
+  </section>
+
+  <!-- PRIVATLIV -->
+  <section id="privatliv">
+    <div class="section-label">Privatliv & Lokation</div>
+    <h2>Lokalitet og privatliv</h2>
+
+    <p>Appen bruger din lokation til at beregne præcis solnedgangstid – her er præcis hvad der sker med dataen:</p>
+
+    <ul class="plain">
+      <li><strong>Lokalt</strong>: Al lokationsdata gemmes kun på din telefon</li>
+      <li><strong>Ingen tracking</strong>: Appen sender ALDRIG din position til servere</li>
+      <li><strong>Kun ved behov</strong>: Lokationen hentes kun når du hejser flaget</li>
+      <li><strong>Ikke gemt permanent</strong>: Kun solnedgangstiden gemmes, ikke dine faktiske koordinater</li>
+    </ul>
+
+    <div class="callout">
+      <p><strong>Vil du begrænse adgangen?</strong> Vælg "Tillad én gang" i stedet for "Tillad altid" – appen spørger dig så hver gang du hejser flaget.</p>
+    </div>
+  </section>
+
+  <!-- ETIKETTE -->
+  <section id="etikette">
+    <div class="section-label">Regler</div>
+    <h2>Dansk flagetikette</h2>
+
+    <div class="rule-grid">
+      <div class="rule-card">
+        <div class="rule-time">Solopgang</div>
+        <p>Tidligst tidspunkt for at hejse flaget</p>
+      </div>
+      <div class="rule-card">
+        <div class="rule-time">Solnedgang</div>
+        <p>Seneste tidspunkt – flaget må ikke hænge natten over</p>
+      </div>
+      <div class="rule-card">
+        <div class="rule-time">Halfmast</div>
+        <p>Hejses til top, sænkes til halfmast ved nationale sørgedage</p>
+      </div>
+      <div class="rule-card">
+        <div class="rule-time">Vimpel</div>
+        <p>Kan være oppe 24 timer i døgnet</p>
+      </div>
+    </div>
+
+    <p style="font-size:0.82rem; color: var(--muted); font-style: italic;">Kilde: Danmarks officielle flagregler</p>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="section-label">Spørgsmål & Svar</div>
+    <h2>Ofte stillede spørgsmål</h2>
+
+    <details>
+      <summary>Hvorfor vises "Solen er nede" om natten?</summary>
+      <div class="faq-body">
+        <p>Flaget må ikke hejses efter solnedgang, så appen forhindrer dig i at aktivere notifikationer om natten. Vent til næste morgen, hvor solen er oppe.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Kan jeg hejse flaget flere dage i træk?</summary>
+      <div class="faq-body">
+        <p>Ja! Hver gang du hejser flaget, beregnes solnedgangen for den aktuelle dag. Du skal bare huske at hejse det igen næste dag.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Hvad sker der hvis jeg glemmer at sænke flaget?</summary>
+      <div class="faq-body">
+        <p>Når notifikationen kommer, sænkes flaget automatisk i appen. Dette er en påmindelse om at tage det fysiske flag ned.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Kan jeg slette officielle flagdage?</summary>
+      <div class="faq-body">
+        <p>Nej, de officielle flagdage er permanente i appen. Du kan dog vælge ikke at aktivere påmindelser for dem.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Virker appen uden internetforbindelse?</summary>
+      <div class="faq-body">
+        <p>Ja! Når du først har aktiveret en notifikation, virker den uden internet. Dog kræver appen internet første gang du bruger den for at beregne solnedgangstider og finde din lokation.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Hvordan ved jeg om en notifikation er planlagt?</summary>
+      <div class="faq-body">
+        <p>Når flaget er hejst, vises et grønt klokke-ikon og teksten "Du får besked X min før solnedgang".</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- FEJLFINDING -->
+  <section id="fejl">
+    <div class="section-label">Fejlfinding</div>
+    <h2>Løsning af problemer</h2>
+
+    <h3>Appen finder ikke min lokation</h3>
+    <ol class="steps">
+      <li>Gå til <strong>Indstillinger → Privatliv og sikkerhed → Lokalitetstjenester</strong></li>
+      <li>Tjek at Lokalitetstjenester er slået til</li>
+      <li>Find "Husk Flaget" og vælg <strong>"Når appen bruges"</strong></li>
+      <li>Luk og genåbn appen</li>
+    </ol>
+
+    <h3>Notifikationen kommer ikke</h3>
+    <ol class="steps">
+      <li>Tjek at flaget er hejst (rødt flag i toppen)</li>
+      <li>Tjek at der står "Du får besked..." under flagstatus</li>
+      <li>Se afsnittet "Notifikationer" ovenfor</li>
+      <li>Prøv at sænke og hejse flaget igen</li>
+    </ol>
+
+    <h3>Appen crasher eller virker ikke</h3>
+    <ol class="steps">
+      <li>Luk appen helt (swipe op fra bunden af skærmen)</li>
+      <li>Genåbn appen</li>
+      <li>Hvis problemet fortsætter, genstart din telefon</li>
+      <li>Som sidste udvej: slet og geninstaller appen</li>
+    </ol>
+
+    <h3>Solnedgangstiden er forkert</h3>
+    <ul class="plain">
+      <li><strong>Forkert lokalitet:</strong> Tjek at appen har den rigtige position</li>
+      <li><strong>Tidszone-problemer:</strong> Sørg for at din telefons tidszone er korrekt</li>
+      <li><strong>Gammel data:</strong> Prøv at sænke og hejse flaget igen</li>
+    </ul>
+  </section>
+
+  <!-- TIPS -->
+  <section id="tips">
+    <div class="section-label">Bedste praksis</div>
+    <h2>Tips & tricks</h2>
+
+    <ol class="tips-list">
+      <li><span><strong>Hurtig hejsning:</strong> Tryk direkte på flagbilledet i stedet for knappen.</span></li>
+      <li><span><strong>Morgen-rutine:</strong> Aktivér dine mest brugte flagdage for automatiske påmindelser.</span></li>
+      <li><span><strong>Justér timing:</strong> Eksperimenter med notifikationstiden – nogle foretrækker 45 min før solnedgang for ekstra tid.</span></li>
+    </ol>
+  </section>
+
+  <!-- SYSTEM -->
+  <section id="system">
+    <div class="section-label">Teknisk</div>
+    <h2>Systemkrav & Opdateringer</h2>
+
+    <div class="req-row">
+      <span class="req-tag">iOS 16.0+</span>
+      <span class="req-tag">iPhone</span>
+      <span class="req-tag">Notifikationer påkrævet</span>
+      <span class="req-tag">Lokalitet påkrævet</span>
+      <span class="req-tag">Internet ved første brug</span>
+    </div>
+
+    <h3>Opdater appen</h3>
+    <ol class="steps">
+      <li>Åbn <strong>App Store</strong></li>
+      <li>Tryk på dit profilbillede øverst til højre</li>
+      <li>Rul ned til "Tilgængelige opdateringer" og find Husk Flaget</li>
+      <li>Tryk <strong>"Opdater"</strong></li>
+    </ol>
+    <div class="tip">
+      <p><strong>Tip:</strong> Slå automatiske opdateringer til under Indstillinger → App Store → App-opdateringer.</p>
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section id="kontakt">
+    <div class="section-label">Support</div>
+    <h2>Kontakt os</h2>
+
+    <div class="contact-box">
+      <h3>Har du stadig spørgsmål?</h3>
+      <p>Beskriv venligst din iOS-version, iPhone-model og en detaljeret beskrivelse af problemet – gerne med screenshots.</p>
+      <div class="contact-links">
+        <a href="mailto:support@example.com" class="contact-link">✉️ Send email</a>
+        <a href="#" class="contact-link">🌐 Hjemmeside</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>Husk Flaget</strong> · Husk altid Dannebrog 🇩🇰 · Tak fordi du bruger appen!
+</footer>
+
+</body>
+</html>
